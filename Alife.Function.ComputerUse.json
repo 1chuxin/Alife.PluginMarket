@@ -1,0 +1,44 @@
+{
+  "id": "Alife.Function.ComputerUse",
+  "name": "键鼠操作",
+  "author": "Alife官方",
+  "description": "让 AI 查看屏幕并操作鼠标键盘，支持 Windows 与 Android。",
+  "tags": [
+    "官方",
+    "实用工具",
+    "自动化"
+  ],
+  "platforms": ["Windows", "Android"],
+  "source": "https://github.com/BDFFZI/Alife",
+  "dependencies": {
+    "Alife.Function.FunctionCaller": "",
+    "Alife.Function.Vision": ""
+  },
+  "releases": {
+    "5.1.2": {
+      "date": "2026-12-28 13:21:53",
+      "note": "合并连续操作的截图反馈，按当前模型的图片输入能力返回画面，不再依赖 OpenAI 插件。",
+      "file": "https://github.com/BDFFZI/Alife.OfficialPluginStorage/raw/refs/heads/main/Alife.Function.ComputerUse/5.1.2.zip"
+    },
+    "5.1.1": {
+      "date": "2026-12-26 22:30:35",
+      "note": "按当前角色的图片输入能力决定是否截屏和回传图片。请先升级客户端至 5.8.3，并同步更新 Language.OpenAI 和 Vision。",
+      "file": "https://github.com/BDFFZI/Alife.OfficialPluginStorage/raw/refs/heads/main/Alife.Function.ComputerUse/5.1.1.zip"
+    },
+    "5.1.0": {
+      "date": "2026-12-15 12:33:20",
+      "note": "feat: 新增全屏 Screenshot 与局部 Zoom，操作坐标统一按截图像素换算。\nfix: 截图与图像处理迁移到 Vision 的跨平台 ScreenCapture 与 SkiaSharp。\nfix: 操作后统一返回全屏截图，减少区域截图与坐标误差。",
+      "file": "https://github.com/BDFFZI/Alife.OfficialPluginStorage/raw/refs/heads/main/Alife.Function.ComputerUse/5.1.0.zip"
+    },
+    "5.0.1": {
+      "date": "2026-12-7 16:24:39",
+      "note": "fix: 移除 Windows 端遗留调试代码。",
+      "file": "https://github.com/BDFFZI/Alife.OfficialPluginStorage/raw/refs/heads/main/Alife.Function.ComputerUse/5.0.1.zip"
+    },
+    "5.0.0": {
+      "date": "2026-12-2 20:53:49",
+      "note": "feat: 新增电脑使用插件，支持 Windows 与 Android。\nfeat: 提供屏幕观察、窗口列表与切换、鼠标点击/拖拽/滚轮、按键和文本输入。\nfeat: 操作后自动截图并用标记显示点击或拖拽位置，同时提示焦点窗口和遮挡风险。",
+      "file": "https://github.com/BDFFZI/Alife.OfficialPluginStorage/raw/refs/heads/main/Alife.Function.ComputerUse/5.0.0.zip"
+    }
+  }
+}

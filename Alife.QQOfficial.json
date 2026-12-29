@@ -1,4 +1,4 @@
-﻿{
+{
     "id":  "Alife.QQOfficial",
     "name":  "QQ官方机器人接入",
     "author":  "苏染",
@@ -10,9 +10,11 @@
         "群管理",
         "富媒体"
     ],
-    "source":  "https://github.com/Bear-number/Alife.QQOfficial",
+    "source":  "https://github.com/Bear-number/Suran.QQ",
     "dependencies":  {
-        "Alife.Function.FunctionCaller":  ""
+        "Alife.Function.FunctionCaller":  "",
+        "Alife.Function.Speech":  "",
+        "Alife.Function.SystemEvent":  ""
     },
     "environments":  {
         "pip":  {
@@ -29,6 +31,61 @@
             "date":  "2026-10-24",
             "note":  "5.0.0：对齐客户端主版本（Alife 5.0.2）\n\n版本对齐 5.0.0，并按 5.0 客户端的插件机制补三处：\n- 清单声明 Environments.pip: imageio-ffmpeg，宿主同步插件环境时自动带上一份可用 ffmpeg（本机实测那份是 7.1 完整构建），转语音不再要求手动装\n- ffmpeg 查找改为「自带运行时 imageio-ffmpeg -> PATH」，可执行文件后缀按平台取\n- 码表新增 11001 / 40011002（本机实测 /v2/users/@me/guilds 与 /v2/guilds/mine/groups 都回「不支持的调用」）\n- 修「语音·silk 编码器」说明里被转义吃掉的路径（原串的 \t 成了制表符），pilk 现状按 PyPI 写清（0.2.4 只有源码包，无 cp312 Windows 轮子）\n\n验证口径：在役 5.0.2 客户端热编译装载成功；编译门 0 错误；探针 202 项 0 失败（含本地假 OpenAPI 与手写 WebSocket 假网关）。真凭据只读复验：token 实取成功、/gateway/bot 实回 wss://api.sgroup.qq.com/websocket。收/发消息仍未在真接口复跑，msg_seq 修复只算部署完成，不作已验证声明。",
             "file":  "https://github.com/Bear-number/Alife.QQOfficial/releases/download/v5.0.0/Alife.QQOfficial-5.0.0.zip"
+        },
+        "5.5.1":  {
+            "date":  "2026-11-18",
+            "note":  "QQ 官方机器人：收发消息、群与频道管理、发卡片、配菜单面板。",
+            "file":  "https://github.com/Bear-number/Suran.QQ/releases/download/v5.5.1/Suran.QQ-5.5.1.zip"
+        },
+        "5.5.6":  {
+            "date":  "2026-11-18",
+            "note":  "常用出口提示词补齐引用回复、按钮、打字机与输入状态、找人 openid、群禁言与入群审批、连接自检；完整文档仍按需加载。",
+            "file":  "https://github.com/Bear-number/Suran.QQ/releases/download/v5.5.6/Suran.QQ-5.5.6.zip"
+        },
+        "5.5.8":  {
+            "date":  "2026-11-18",
+            "note":  "常用出口提示词补齐：@ 人走 atOpenids；被动回复额度（群 5 分钟 5 次 / 单聊 60 分钟 4 次）、流式多段规则、输入状态也占额度、附件别再重复识别；群里 @ 人与引用互斥写明。",
+            "file":  "https://github.com/Bear-number/Suran.QQ/releases/download/v5.5.8/Suran.QQ-5.5.8.zip"
+        },
+        "5.5.9":  {
+            "date":  "2026-11-18",
+            "note":  "新增「主人·openid」配置：主人的消息注入时标注「主人」，主提示词写明主人身份，敏感操作（踢人/拉黑/频道改权限）对主人直接放行。",
+            "file":  "https://github.com/Bear-number/Suran.QQ/releases/download/v5.5.9/Suran.QQ-5.5.9.zip"
+        },
+        "5.5.12":  {
+            "date":  "2026-11-26",
+            "note":  "多角色各开自己的官方机器人；改配置自动重建连接；文档按需注入；群状态每群一张卡；措辞改为「所有者」",
+            "file":  "https://github.com/Bear-number/Suran.QQ/releases/download/v5.5.12/Suran.QQ-5.5.12.zip"
+        },
+        "5.5.26":  {
+            "date":  "2026-11-28",
+            "note":  "设置页与「QQ官方」工作台换成 Breeze 皮肤：卡片分区、编号页签、粉色 / 黑夜一键切换（配置新增「界面主题」）；工作台换新封面；表单控件改为本地 input / select / textarea / 开关，切主题即时生效，不再依赖 AntDesign 输入组件；收信「读文件内容上限」默认值改为 0，默认不读文本附件内容、只给链接。",
+            "file":  "https://github.com/Bear-number/Suran.QQ/releases/download/v5.5.26/Suran.QQ-5.5.26.zip"
+        },
+        "5.5.36":  {
+            "date":  "2026-11-29",
+            "note":  "工作台加开场动画：遮罩 + 跳过按钮、右侧肖像卡，标语 EVERY EVENT FINDS YOU.；hero 高度恢复 430–486px，原先被紧凑样式压到 236px、字放大后底部按钮被裁。新增「发送·发出回执」开关（默认关），开则每次发出都在会话里回一句「已发出」，文本、markdown、按钮、图片、视频、语音、卡片、流式分片、输入状态都算。常用功能提示词补 markdown 与按钮写法：markdown 走 markdown 属性、按钮走 buttonsJson、二维数组每行 ≤5 个最多 5 行。",
+            "file":  "https://github.com/Bear-number/Suran.QQ/releases/download/v5.5.36/Suran.QQ-5.5.36.zip"
+        },
+        "5.5.37":  {
+            "date":  "2026-12-10",
+            "note":  "工具文档分两册：<QQModule/> 只留日常（发消息、媒体、语音、按钮、流式、撤回、找人、身份、分享、markdown 素材、查群），群管理、入群审批、频道、面板菜单、未封装的端点走 <QQManage/>；「功能文档常驻」只常驻第一册，管理册始终按需注入。流式消息与输入状态挂到真实 msg_id：msgId 留空或填 last 就换成会话里最近收到的那条。设置页与工作台换新封面版式。收信附件说明改成按配置口径。适配宿主改名 ResetTimer 为 ResetScheduledWake。",
+            "file":  "https://github.com/Bear-number/Suran.QQ/releases/download/v5.5.37/Suran.QQ-5.5.37.zip"
+        },
+        "5.6.0":  {
+            "date":  "2026-12-21",
+            "note":  "- 内置表情库：插件自带表情，装好即释放到 Storage/Emotes；收信显示 `[表情: 76] 赞`，发信写 `[表情: 76]` 转成平台内嵌表情\n- 收信消息落盘缓存：按会话存最近 24 小时，可查 `QQRecentMessages`；工作台加「消息」页签看实时收发\n- 提示词按 QChat 三段结构重排：主模板 + QQ 身份 + 聊天规则 + 社交风格，工作台加「预设」页签\n- 互动提示：被 @/引用时补回引建议；修好 @ 与引用的识别\n- 入站富内容可读化：卡片解析成标题/描述/链接，语音优先用平台识别文本\n- @ 提示词优先用消息头里的 openid",
+            "file":  "https://github.com/Bear-number/Suran.QQ/releases/download/v5.6.0/Suran.QQ-5.6.0.zip"
+        },
+        "5.6.5":  {
+            "date":  "2026-12-23",
+            "note":  "- 表情系统改用 Unicode 表情，收信过滤图片/表情包附带的占位表情标签\n- 身份判断改纯 openid 比对，消息里不再标注「所有者」；机器人昵称与头像从 `/users/@me` 读取\n- `QQRecentMessages` 同时返回收到与已发出的消息，消息 ID 显示 8 位短码，引用与撤回可用短码\n- 图片/视频附件行只保留链接，不再固定追加视觉/听觉调用提示\n- 提示词与工具说明统一「QQ官方」口径",
+            "file":  "https://github.com/Bear-number/Suran.QQ/releases/download/v5.6.5/Suran.QQ-5.6.5.zip"
+        },
+        "5.7.0":  {
+            "date":  "2026-12-26",
+            "note":  "- 工具文档拆成三册：`<QQModule/>` 日常消息与媒体、`<QQManage/>` 群管理与面板菜单、`<QQChannel/>` 频道与子频道；主提示词按类别点名读哪一册\n- 配置「功能文档常驻」开关说明同步；频道相关函数从管理册移出\n- 工作台按当前角色实例显示，标题区加「角色 · 名字」徽章\n- QQ 语音合成改用临时 wav 文件编码",
+            "file":  "https://github.com/Bear-number/Suran.QQ/releases/download/v5.7.0/Suran.QQ-5.7.0.zip"
         }
     }
 }

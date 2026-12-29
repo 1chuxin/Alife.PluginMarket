@@ -8,15 +8,18 @@
     "视频",
     "多模态"
   ],
+  "platforms": null,
   "source": "https://github.com/presents0721/presents-plugins",
   "dependencies": {
     "Alife.Function.FunctionCaller": "",
-    "Alife.Function.AIModelUtility": ""
+    "Alife.Function.AIModelUtility": "",
+    "Alife.Function.Vision": "",
+    "Alife.Function.Auditory": ""
   },
   "environments": null,
   "releases": {
     "5.5.0": {
-      "date": "2026-10-25",
+      "date": "2026-10-25T00:00:00",
       "note": "适配 Alife 5.1.0（Vision / Auditory 命名空间）。抽帧改为均匀锚点+画面关键帧+语音起始点混合取点，概览与逐帧共用关键帧并最多切 4 张；新增五种内容场景预设；信息密集内容自动抬高描述字数与输出 token（≥2048）；视觉提示词要求看不清就写「无法辨认」；声学侦察升级（静音/纯音/音乐不放行转写，新增语音起音检测，复读幻觉阈值收紧）。仅 Alife 5.1.0+ 可用。",
       "file": "https://github.com/presents0721/presents-plugins/releases/download/presents.Video-v5.5.0/presents.Video-5.5.0.zip",
       "dependencies": {
@@ -24,12 +27,35 @@
         "Alife.Function.AIModelUtility": "",
         "Alife.Function.Vision": "",
         "Alife.Function.Auditory": ""
-      }
+      },
+      "environments": null
     },
     "4.0.0": {
-      "date": "2026-10-08 00:00",
+      "date": "2026-10-08T00:00:00",
       "note": "初始版本",
-      "file": "https://github.com/presents0721/presents-plugins/releases/download/v4.0.0/presents.Video-4.0.0.zip"
+      "file": "https://github.com/presents0721/presents-plugins/releases/download/v4.0.0/presents.Video-4.0.0.zip",
+      "dependencies": null,
+      "environments": null
+    },
+    "5.5.3": {
+      "date": "2026-11-23T00:00:00",
+      "note": "README 补齐：听觉 localProvider != null 就优先 SenseVoice（框架），装上 SenseVoice 模块即自动生效；画面文字走 presents.Shared.Media 本机 OCR。陪看的 whisper VAD/过滤在本插件用不上。",
+      "file": "https://github.com/presents0721/presents-plugins/releases/download/presents.Video-v5.5.3/presents.Video-5.5.3.zip",
+      "dependencies": {
+        "Alife.Function.FunctionCaller": "",
+        "Alife.Function.AIModelUtility": "",
+        "Alife.Function.Vision": "",
+        "Alife.Function.Auditory": "",
+        "presents.Shared.Media": ""
+      },
+      "environments": null
+    },
+    "5.5.4": {
+      "date": "2026-12-04T14:35:42",
+      "note": "适配官方语音识别 Auditory 5.1.3 / SenseVoice 5.0.3 新接口；清理本机隐私数据。",
+      "file": "https://github.com/presents0721/presents.VideoAnalyzer/releases/download/presents.Video-v5.5.4/presents.Video-5.5.4.zip",
+      "dependencies": null,
+      "environments": null
     }
   }
 }

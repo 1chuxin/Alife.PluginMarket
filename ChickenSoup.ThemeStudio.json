@@ -1,0 +1,75 @@
+{
+ "id": "ChickenSoup.ThemeStudio",
+ "name": "主题工坊",
+ "author": "ChickenSoup",
+ "description": "为 Alife 打造的独立前端壳插件：集「玫瑰浅 / 月光深 / 清白」与「赛博青 / 赛博黄 / 霓虹粉」光学玻璃共六套主题、极简微旋钮开关、黑胶唱机与赛博电台、ALIFE 故障解码动效及全量原生功能于一体，支持随时一键无损切回原生界面。",
+ "tags": [
+  "UI",
+  "主题",
+  "浪漫",
+  "黑胶唱机",
+  "赛博"
+ ],
+ "platforms": [
+  "Windows"
+ ],
+ "source": "https://github.com/chickensoupwhite/Alife-ThemeStudio",
+ "dependencies": {},
+ "releases": {
+  "1.0.0": {
+   "date": "2026-11-25",
+   "note": "v1.0.0 首发版本：提供独立前端主题工坊、左栏角色切换与多页面集成、AutoFormUI 动态模块参数台、LocalAudioServer 内置 8 首古典曲目黑胶唱机及第三方 DynamicComponent 扩展浮层。",
+   "file": "https://github.com/chickensoupwhite/Alife-ThemeStudio/releases/download/v1.0.0/ChickenSoup.ThemeStudio.zip"
+  },
+  "1.0.1": {
+   "date": "2026-11-27",
+   "note": "多角色稳定性修复：修复同时唤醒多个角色时前端通信卡死、对话面板与列表空白、右上角窗口控制按钮失灵（角色启停移至后台线程，补全桥接异常隔离与流式消息线程安全读取，按需批量推送日志并对进度与状态事件合并节流）；修复角色忙碌提示显示原始类名的问题；优化角色浮层快捷唤醒的防重复点击与状态即时刷新，加载失败提供一键重试。",
+   "file": "https://github.com/chickensoupwhite/Alife-ThemeStudio/releases/download/v1.0.1/ChickenSoup.ThemeStudio.zip"
+  },
+  "1.0.2": {
+   "date": "2026-11-28",
+   "note": "开关交互与头像稳定性修复：修复切换黑夜模式、减弱界面动态过渡等主题工坊偏好开关时越界覆盖同级「开机自启 / MCP / 启动项」开关的问题；为偏好设置与启动配置增加串行合并队列及回流防覆盖，修复界面管理、角色功能模块、对话展开思考开关连点弹回与竞态问题，并补全异常回滚；保护未保存的角色基础设定表单不被后台刷新重置；修复头像偶发重绘丢失并为头像重置按钮增加两步确认；修复后端角色列表推送数组展开异常。",
+   "file": "https://github.com/chickensoupwhite/Alife-ThemeStudio/releases/download/v1.0.2/ChickenSoup.ThemeStudio.zip"
+  },
+  "1.0.3": {
+   "date": "2026-11-29",
+   "note": "插件市场安装加固与动效修复：为所有插件安装、升级、重装、切换版本、卸载、环境同步与重编译操作增加前后端串行互斥锁与按钮忙碌锁定提示，防止连点并发或误重启导致大插件目录被清空；修复详情页评论异步回刷重置安装按钮状态的问题；批量升级包含主题工坊自身时自动排在末尾；安装完成后校验目标目录非空避免静默假成功；修复开启减弱动态过渡后思考节拍器及循环动效过快的问题。",
+   "file": "https://github.com/chickensoupwhite/Alife-ThemeStudio/releases/download/v1.0.3/ChickenSoup.ThemeStudio.zip"
+  },
+  "1.0.4": {
+   "date": "2026-12-01",
+   "note": "修复了未安装官方聊天窗口时的兼容问题。",
+   "file": "https://github.com/chickensoupwhite/Alife-ThemeStudio/releases/download/v1.0.4/ThemeStudio-1.0.4-20261201.zip"
+  },
+  "1.0.5": {
+   "date": "2026-12-05",
+   "note": "第三方悬浮挂件角色路由联动修复：在主题工坊打开及切换角色时同步更新底层页面的 /agent/{角色名} 路由并触发 TokenStats 挂件刷新，修复切换不同角色界面时 Token 用量小圆环始终停留在初始角色的问题；关闭或退出主题工坊时自动还原原生页面路由。",
+   "file": "https://github.com/chickensoupwhite/Alife-ThemeStudio/releases/download/v1.0.5/ChickenSoup.ThemeStudio.zip"
+  },
+  "1.0.6": {
+   "date": "2026-12-08",
+   "note": "新版 Alife 宿主兼容性与原生弹窗适配：修复新版 Alife.Client 将 CharacterMenu / CharacterMenuAttribute 迁移至新命名空间导致的编译加载失败，同时向下兼容旧版 Alife 宿主；全量兼容宿主自动弹出的原生 Ant Design 弹窗（如「一键升级」、确认框等），统一抬升层级并自动适配玫瑰浅 / 月光深 / 清白三套主题配色。",
+   "file": "https://github.com/chickensoupwhite/Alife-ThemeStudio/releases/download/v1.0.6/ChickenSoup.ThemeStudio.zip"
+  },
+  "1.0.7": {
+   "date": "2026-12-08",
+   "note": "流式对话交互锁死与卡顿根治：将后端流式消息推送改为 80ms 定时合帧并在后台线程组装快照，彻底释放 Blazor 主线程与 JSInterop 通道；前端流式增量帧仅更新消息列表与忙碌状态，不再在角色说话期间高频重绘角色列表、模块开关、历史记录及扫描全页 DOM；为对话设置读取增加基于文件修改时间的内存缓存，消除流式期间重复读盘。",
+   "file": "https://github.com/chickensoupwhite/Alife-ThemeStudio/releases/download/v1.0.7/ChickenSoup.ThemeStudio.zip"
+  },
+  "1.0.8": {
+   "date": "2026-12-25",
+   "note": "Alife v5.8.1 全面兼容与赛博光学玻璃三色主题扩展：适配 v5.8.1 UIThemeSystem.SetTheme 明暗同步与新版 CharacterLoadingUI 启动弹窗精准屏蔽，唤醒浮层/模态窗开启时自动抬升壳体层级隔绝外部悬浮挂件；新增「赛博青 / 赛博黄 / 霓虹粉」三套无点阵光学玻璃主题、ALIFE 赛博故障解码字标与电台视觉；角色头像浮窗升级极简纤细线条微旋钮开关，唤醒进度浮层支持古典浪漫黑胶落针与赛博单直线激光扫头进度；彻底隔离 AntDesign 浅色全局字色污染并优化赛博与月光深多处对比度。",
+   "file": "https://github.com/chickensoupwhite/Alife-ThemeStudio/releases/download/v1.0.8/ChickenSoup.ThemeStudio.zip"
+  },
+  "1.0.9": {
+   "date": "2026-12-28",
+   "note": "全面接入 Alife v5.8.3 原生多类型文件预览与附件生态：零强依赖反射对接 UIUtility 与 ChatWindow（旧版自动兜底），支持图片 100%-800% 缩放拖拽、音视频原生播放、文本/代码预览及文件定位；新增聊天区文件与文件夹拖放上传、快捷选文件夹按钮，打通 AI ShowAttachment 附件卡片与对话/历史多模态富内容渲染，完整适配六套主题与对比度。",
+   "file": "https://github.com/chickensoupwhite/Alife-ThemeStudio/releases/download/v1.0.9/ChickenSoup.ThemeStudio.zip"
+  },
+  "1.0.10": {
+   "date": "2026-12-29",
+   "note": "稳定性、并发性能与预览体验全面打磨：优化原生媒体/附件反射与消息级缓存及大文本截断预览（超 1.5MB 安全截断并支持 UTF-8/GB18030 自动降级）；修复流式消息与异步媒体水合竞态、richHtml 与附件共存及状态切换恢复、句子内本地路径不被误剥离、Esc 关闭预览弹窗不穿透关闭动态组件浮层；增强历史记录全量加载与并发编辑/删除防漂移校验，优化跨角色发送回滚、拖放/粘贴非图文件、镜像并发探测及插件热重载事件清理，并精简无用样式与代码。",
+   "file": "https://github.com/chickensoupwhite/Alife-ThemeStudio/releases/download/v1.0.10/ChickenSoup.ThemeStudio.zip"
+  }
+ }
+}

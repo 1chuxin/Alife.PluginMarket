@@ -10,16 +10,37 @@
   "platforms": ["Windows", "Android"],
   "source": "https://github.com/BDFFZI/Alife",
   "dependencies": {
+    "Alife.Function.AIModelUtility": ">=5.1.1",
     "Alife.Function.FunctionCaller": ""
   },
 
   "environments": {
     "nuget": {
-      "System.Drawing.Common": ">=9.0.0",
+      "SkiaSharp": ">=3.119.1",
       "Vortice.Direct3D11": ">=3.8.1"
     }
   },
   "releases": {
+    "5.1.3": {
+      "date": "2026-12-28 13:21:53",
+      "note": "恢复 OCR 文字识别，将画面、文字和提示合并发送，解除对 OpenAI 插件的直接依赖。",
+      "file": "https://github.com/BDFFZI/Alife.OfficialPluginStorage/raw/refs/heads/main/Alife.Function.Vision/5.1.3.zip"
+    },
+    "5.1.2": {
+      "date": "2026-12-26 22:30:35",
+      "note": "临时图片使用角色独立队列。语言模型关闭图片输入时不向它发送图片，独立视觉模型仍可返回文字。请先升级客户端至 5.8.3，并同步更新 Language.OpenAI 和已安装的 ComputerUse。",
+      "file": "https://github.com/BDFFZI/Alife.OfficialPluginStorage/raw/refs/heads/main/Alife.Function.Vision/5.1.2.zip"
+    },
+    "5.1.1": {
+      "date": "2026-12-24 23:29:08",
+      "note": "feat: 截图与图片分析直接以图片内容随 Poke 消息进入多模态队列。\nfix: 移除 Windows 的 Microsoft.Windows.SDK.NET.Ref 显式依赖。",
+      "file": "https://github.com/BDFFZI/Alife.OfficialPluginStorage/raw/refs/heads/main/Alife.Function.Vision/5.1.1.zip"
+    },
+    "5.1.0": {
+      "date": "2026-12-15 12:33:20",
+      "note": "feat: 新增统一 IOcrModel 接口，视觉分析可自动附带本地 OCR 结果。\nfeat: 截图能力重构为跨平台 ScreenCapture，Windows 使用 WGC、Android 使用 MediaProjection。\nfix: 图像处理迁移到 SkiaSharp，移除 System.Drawing 依赖。\nfix: 图片可直接加入多模态内容队列，并统一使用共享 MIME 类型检测。",
+      "file": "https://github.com/BDFFZI/Alife.OfficialPluginStorage/raw/refs/heads/main/Alife.Function.Vision/5.1.0.zip"
+    },
     "5.0.2": {
       "date": "2026-11-1 10:27:54",
       "note": "fix: 模块分类由「实用工具」调整为「交互方式」\nfix: 界面改用 --alife-* 主题令牌，适配黑夜模式",

@@ -141,6 +141,53 @@
       "date": "2026-11-07",
       "note": "①修掉「看图偶尔报错、之后所有图都看不了」：图片按内容识别类型，QQ 图片链接也能正常看，上游拒绝图片时自动去掉图片重试、不再弹错误窗；②新增「允许图片常驻上下文」：让一张图在之后多轮对话里依然能看到，可在面板关闭；③新增自定义命令 /重新生成、/删除最新一轮对话：默认关闭，命令不经过模型也不耗 token，QQ 群聊只认主人 QQ，且不会动长期记忆；④命令执行后会收到一条 ✅ 提示（桌面气泡 / QQ 私聊或当前群聊）。注意：需 Alife 5.x",
       "file": "https://github.com/L134283/Alife.Plugin.LanguageModelRouter/releases/download/LanguageModelRouter-v5.0.1/Alife.Plugin.LanguageModelRouter.zip"
+    },
+    "5.0.2": {
+      "date": "2026-11-16",
+      "note": "①修掉桌面端（含桌宠输入框）/重新生成、/删除最新一轮对话 偶尔没反应：消息里夹带的时间戳、来源标记、系统推送不再影响命令识别（命令仍需单独成行）；②修掉 QQ 看图偶发卡死：看图不再卡住对话和桌宠，图片链接与模型请求都有超时兜底，同一张图会复用本地缓存、失败过的链接会短暂停止重试；③新增「看图/内容下载超时」「带媒体请求超时」「同链接缓存复用」「失败后暂停重试」四个可调项，位置在面板「多模态 → 多模态进阶」。注意：需 Alife 5.x",
+      "file": "https://github.com/L134283/Alife.Plugin.LanguageModelRouter/releases/download/LanguageModelRouter-v5.0.2/Alife.Plugin.LanguageModelRouter.zip"
+    },
+    "5.0.3": {
+      "date": "2026-11-30",
+      "note": "新增「限制媒体保留轮数」（每组独立，默认关闭）：AI 用 persistent=true 看过的图以前会一直随请求发送、越聊越贵，现在可以按组让它到点自动消失。①位置：每组渠道卡片「能力」→「限制媒体保留轮数」，打开后填保留几轮（0~50，0 = 只发当轮）；②关闭时一切照旧——常驻图片每轮都带，直到这段对话被记忆压缩；③打开后常驻图片同样受这个上限约束，AI 顺手看一眼、没要求常驻的图也会按这个轮数保留后再消失。注意：需 Alife 5.x",
+      "file": "https://github.com/L134283/Alife.Plugin.LanguageModelRouter/releases/download/LanguageModelRouter-v5.0.3/Alife.Plugin.LanguageModelRouter.zip",
+      "dependencies": {
+        "Alife.Function.FunctionCaller": "",
+        "Alife.Function.TokenStatistics": ""
+      },
+      "environments": {
+        "nuget": {
+          "System.Security.Cryptography.ProtectedData": ">=9.0.0"
+        }
+      }
+    },
+    "5.0.4": {
+      "date": "2026-12-02",
+      "note": "①新增「群聊消息免打扰」：和 AI 说「关闭所有群聊信息接收」「关闭 123456 群聊信息接收」即可不再接收群消息，私聊不受影响；也可用指令 /关闭群聊信息接收、/关闭群聊信息接收<群号>、/开启群聊信息接收[<群号>]（在「启用自定义命令」里，QQ 环境只认主人），面板「群聊消息免打扰」里有总开关；②修复「图片只保留几轮」看起来不生效：图片到期后 AI 会拿聊天记录里的旧链接把它重新加载回来，现在到期的图片会明确标为已移除，且不再自动重新加载（用户重新发送的除外）；③放宽桌面端指令识别，/重新生成 等指令前后带说明文字时也能认出。注意：需 Alife 5.x",
+      "file": "https://github.com/L134283/Alife.Plugin.LanguageModelRouter/releases/download/LanguageModelRouter-v5.0.4/Alife.Plugin.LanguageModelRouter.zip",
+      "dependencies": {
+        "Alife.Function.FunctionCaller": "",
+        "Alife.Function.TokenStatistics": ""
+      },
+      "environments": {
+        "nuget": {
+          "System.Security.Cryptography.ProtectedData": ">=9.0.0"
+        }
+      }
+    },
+    "5.1.0": {
+      "date": "2026-12-12",
+      "note": "①新增「同时看多图」：同一轮里连续查看多张图/多段视频音频时会合并成一次查看，模型能同时看到全部内容，对比多张图、看一组截图不再一张一张干等；②同一批里某张图加载失败只影响它自己，其余内容照常发送，并提示哪一条没加载成功；③自定义命令更抗消息头变化：Alife 5.7 改了消息外壳的写法后命令照样能认出，面板里还能补「附加外壳规则」、查看最近未识别的命令；④临时查看的内容仍在分析结束后自动移出上下文，常驻与「限制媒体保留轮数」的规则不变。注意：需 Alife 5.x",
+      "file": "https://github.com/L134283/Alife.Plugin.LanguageModelRouter/releases/download/LanguageModelRouter-v5.1.0/Alife.Plugin.LanguageModelRouter.zip",
+      "dependencies": {
+        "Alife.Function.FunctionCaller": "",
+        "Alife.Function.TokenStatistics": ""
+      },
+      "environments": {
+        "nuget": {
+          "System.Security.Cryptography.ProtectedData": ">=9.0.0"
+        }
+      }
     }
   }
 }

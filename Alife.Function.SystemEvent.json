@@ -6,12 +6,76 @@
   "tags": [
     "官方"
   ],
-  "platforms": ["Windows", "Android"],
+  "platforms": [
+    "Windows",
+    "Android"
+  ],
   "source": "https://github.com/BDFFZI/Alife",
   "dependencies": {
-    "Alife.Function.FunctionCaller": ""
+    "Alife.Function.FunctionCaller": "",
+    "Alife.Function.Vision": ">=5.1.3"
   },
   "releases": {
+    "5.3.6": {
+      "date": "2026-12-28 16:28:34",
+      "note": "恢复大幅操作事件的指针单段位移下限（至少 200 像素），减少小范围快速抚摸引起的误触。速度、连续反向和冷却条件保持不变，锁屏和解锁返回仍不自动截图。",
+      "file": "https://github.com/BDFFZI/Alife.OfficialPluginStorage/raw/refs/heads/main/Alife.Function.SystemEvent/5.3.6.zip"
+    },
+    "5.3.5": {
+      "date": "2026-12-28 16:13:04",
+      "note": "解锁返回只推送文字，亮屏锁定时不再自动截图。仅亮屏且已解锁时，阶梯唤醒、大幅操作和使用中周期唤醒可识别全屏。移除指针单段移动至少 200 像素的限制，保留速度、连续反向和冷却判定。",
+      "file": "https://github.com/BDFFZI/Alife.OfficialPluginStorage/raw/refs/heads/main/Alife.Function.SystemEvent/5.3.5.zip"
+    },
+    "5.3.4": {
+      "date": "2026-12-28 13:21:53",
+      "note": "默认开启事件附带屏幕识别。亮屏时将识别结果与事件合并发送，息屏时只发文字提示。启动、重启和关闭事件不截图。",
+      "file": "https://github.com/BDFFZI/Alife.OfficialPluginStorage/raw/refs/heads/main/Alife.Function.SystemEvent/5.3.4.zip"
+    },
+    "5.3.3": {
+      "date": "2026-12-27 01:12:01",
+      "note": "调整大幅操作事件的连续反向移动判定，过滤小幅移动和间隔过长的采样，更新角色启动提示。",
+      "file": "https://github.com/BDFFZI/Alife.OfficialPluginStorage/raw/refs/heads/main/Alife.Function.SystemEvent/5.3.3.zip"
+    },
+    "5.3.2": {
+      "date": "2026-12-26 22:30:35",
+      "note": "通过显示状态和锁屏状态判断离开与返回。默认持续 15 秒才通知离开，亮屏解锁后通知返回。移除事件自动识图和相关开关，并向桌宠提供屏幕状态。",
+      "file": "https://github.com/BDFFZI/Alife.OfficialPluginStorage/raw/refs/heads/main/Alife.Function.SystemEvent/5.3.2.zip"
+    },
+    "5.3.1": {
+      "date": "2026-12-26 15:48:07",
+      "note": "默认提示词统一为自然指令并包含“请执行【日常行动建议】”（不自动迁移已保存配置）；调整大幅操作的速度、折返与采样阈值；启动、重启、关闭等生命周期事件不再触发屏幕识别，其他事件继续支持可选的 Vision 识别。",
+      "file": "https://github.com/BDFFZI/Alife.OfficialPluginStorage/raw/refs/heads/main/Alife.Function.SystemEvent/5.3.1.zip"
+    },
+    "5.3.0": {
+      "date": "2026-12-24 23:29:08",
+      "note": "feat: 新增默认开启的事件附带屏幕识别，支持 Vision 时每次事件前全屏分析。\nfix: 事件统一异步发送并处理取消/异常清理，新增可选 Vision 依赖，模块分类调整为「基础能力」。",
+      "file": "https://github.com/BDFFZI/Alife.OfficialPluginStorage/raw/refs/heads/main/Alife.Function.SystemEvent/5.3.0.zip"
+    },
+    "5.2.1": {
+      "date": "2026-12-23 22:34:04",
+      "note": "fix: 调整主动唤醒提示词。",
+      "file": "https://github.com/BDFFZI/Alife.OfficialPluginStorage/raw/refs/heads/main/Alife.Function.SystemEvent/5.2.1.zip"
+    },
+    "5.2.0": {
+      "date": "2026-12-8 09:12:58",
+      "note": "feat: 新增离开/返回、大幅操作和在场周期唤醒事件\nfeat: 计划唤醒改为阶梯间隔，支持独立开关和提示词配置\nfeat: 界面增加各事件状态与倒计时\nfix: 计划唤醒重置接口统一为 ResetScheduledWake",
+      "file": "https://github.com/BDFFZI/Alife.OfficialPluginStorage/raw/refs/heads/main/Alife.Function.SystemEvent/5.2.0.zip"
+    },
+    "5.0.6": {
+      "date": "2026-11-22 16:28:08",
+      "note": "fix: 让 AI 道别时保持系统功能正常",
+      "file": "https://github.com/BDFFZI/Alife.OfficialPluginStorage/raw/refs/heads/main/Alife.Function.SystemEvent/5.0.6.zip"
+    },
+    "5.0.5": {
+      "date": "2026-11-20 21:25:29",
+      "note": "fix: 调整主动事件默认报点间隔为 25 秒",
+      "file": "https://github.com/BDFFZI/Alife.OfficialPluginStorage/raw/refs/heads/main/Alife.Function.SystemEvent/5.0.5.zip"
+    },
+    "5.0.4": {
+      "date": "2026-11-18 21:53:52",
+      "note": "fix: 将主动时间放到AI说话完成后，相应加快报点速度\nfix: 去掉夜晚保持安静的提醒",
+      "file": "https://github.com/BDFFZI/Alife.OfficialPluginStorage/raw/refs/heads/main/Alife.Function.SystemEvent/5.0.4.zip"
+    },
     "5.0.3": {
       "date": "2026-11-1 10:27:54",
       "note": "fix: 模块分类由「生活环境」调整为「运行环境」\nfix: 界面改用 --alife-* 主题令牌，适配黑夜模式",
